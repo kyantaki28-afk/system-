@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="bordeaux">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Watch — Weekly Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var D=['ivory','system','bordeaux','jade','shadow','rose','solar'];var s=localStorage.getItem('watch-theme-v2');document.documentElement.setAttribute('data-theme',(s&&s!=='day')?s:D[new Date().getDay()]);document.documentElement.setAttribute('data-mode',(s&&s!=='day')?'fixed':'day');}catch(e){document.documentElement.setAttribute('data-theme','bordeaux');}</script>
+<style>
+/* ── Palettes ─────────────────────────────────────────────── */
+@property --bg{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --glow{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --nav{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --ink{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --ink2{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --ink3{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --accent{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --line{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --hair{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --flag{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --t-faith{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --t-work{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --t-admin{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --t-body{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --t-free{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --t-rest{syntax:'<color>';inherits:true;initial-value:transparent;}
+html{transition:--bg .7s ease,--glow .7s ease,--nav .7s ease,--ink .7s ease,--ink2 .7s ease,--ink3 .7s ease,--accent .7s ease,--line .7s ease,--hair .7s ease,--flag .7s ease,--t-faith .7s ease,--t-work .7s ease,--t-admin .7s ease,--t-body .7s ease,--t-free .7s ease,--t-rest .7s ease;}
+@media (prefers-reduced-motion:reduce){html{transition:none;}}
+:root,[data-theme="bordeaux"]{
+  --bg:#170810; --glow:#4f0f2a;
+  --nav:rgba(23,8,16,.92);
+  --ink:#f7ece0; --ink2:rgba(247,236,224,0.72); --ink3:rgba(247,236,224,0.46);
+  --accent:#f4d08a; --line:rgba(244,208,138,0.32); --hair:rgba(247,236,224,0.09);
+  --flag:#ff8f98;
+  --t-faith:#f4d08a; --t-work:#f7ece0; --t-admin:rgba(247,236,224,0.38);
+  --t-body:#e8627f; --t-free:#8c2446; --t-rest:rgba(247,236,224,0.14);
+}
+[data-theme="system"]{
+  --bg:#050c17; --glow:#0a3d70;
+  --nav:rgba(5,12,23,.92);
+  --ink:#e6f1fb; --ink2:rgba(230,241,251,0.72); --ink3:rgba(230,241,251,0.46);
+  --accent:#33b8ff; --line:rgba(51,184,255,0.32); --hair:rgba(230,241,251,0.09);
+  --flag:#33b8ff;
+  --t-faith:#33b8ff; --t-work:#e6f1fb; --t-admin:rgba(230,241,251,0.38);
+  --t-body:#5b92d8; --t-free:#1d4d82; --t-rest:rgba(230,241,251,0.14);
+}
+[data-theme="jade"]{
+  --bg:#04130b; --glow:#0a502c;
+  --nav:rgba(4,19,11,.92);
+  --ink:#e4f6ea; --ink2:rgba(228,246,234,0.72); --ink3:rgba(228,246,234,0.46);
+  --accent:#3fe09a; --line:rgba(63,224,154,0.32); --hair:rgba(228,246,234,0.09);
+  --flag:#3fe09a;
+  --t-faith:#3fe09a; --t-work:#e4f6ea; --t-admin:rgba(228,246,234,0.38);
+  --t-body:#2fae80; --t-free:#145a3a; --t-rest:rgba(228,246,234,0.14);
+}
+[data-theme="shadow"]{
+  --bg:#08060f; --glow:#3a1688;
+  --nav:rgba(8,6,15,.92);
+  --ink:#ede8fb; --ink2:rgba(237,232,251,0.72); --ink3:rgba(237,232,251,0.46);
+  --accent:#b184ff; --line:rgba(177,132,255,0.32); --hair:rgba(237,232,251,0.09);
+  --flag:#b184ff;
+  --t-faith:#b184ff; --t-work:#ede8fb; --t-admin:rgba(237,232,251,0.38);
+  --t-body:#7f88cc; --t-free:#3f2d84; --t-rest:rgba(237,232,251,0.14);
+}
+[data-theme="rose"]{
+  --bg:#14050e; --glow:#561046;
+  --nav:rgba(20,5,14,.92);
+  --ink:#fbe9f1; --ink2:rgba(251,233,241,0.72); --ink3:rgba(251,233,241,0.46);
+  --accent:#ff5fa2; --line:rgba(255,95,162,0.32); --hair:rgba(251,233,241,0.09);
+  --flag:#ff7fb4;
+  --t-faith:#ff5fa2; --t-work:#fbe9f1; --t-admin:rgba(251,233,241,0.38);
+  --t-body:#d36bc4; --t-free:#751b5a; --t-rest:rgba(251,233,241,0.14);
+}
+[data-theme="solar"]{
+  --bg:#110a02; --glow:#573000;
+  --nav:rgba(17,10,2,.92);
+  --ink:#fcf1df; --ink2:rgba(252,241,223,0.72); --ink3:rgba(252,241,223,0.46);
+  --accent:#ffaa2b; --line:rgba(255,170,43,0.32); --hair:rgba(252,241,223,0.09);
+  --flag:#ffb64f;
+  --t-faith:#ffaa2b; --t-work:#fcf1df; --t-admin:rgba(252,241,223,0.38);
+  --t-body:#ee7c32; --t-free:#85470d; --t-rest:rgba(252,241,223,0.14);
+}
+[data-theme="steel"]{
+  --bg:#0f1011; --glow:#232629;
+  --nav:rgba(15,16,17,.92);
+  --ink:#eceeef; --ink2:rgba(236,238,239,0.72); --ink3:rgba(236,238,239,0.46);
+  --accent:#c9d0d7; --line:rgba(201,208,215,0.32); --hair:rgba(236,238,239,0.09);
+  --flag:#c9d0d7;
+  --t-faith:#c9d0d7; --t-work:#eceeef; --t-admin:rgba(236,238,239,0.38);
+  --t-body:#7a858f; --t-free:#4a5258; --t-rest:rgba(236,238,239,0.14);
+}
+[data-theme="ivory"]{
+  --bg:#f5f0e5; --glow:#f5f0e5;
+  --nav:rgba(245,240,229,.92);
+  --ink:#1c1a18; --ink2:rgba(28,26,24,0.74); --ink3:rgba(28,26,24,0.52);
+  --accent:#9a1530; --line:rgba(154,21,48,0.26); --hair:rgba(28,26,24,0.1);
+  --flag:#9a1530;
+  --t-faith:#9a1530; --t-work:#1c1a18; --t-admin:rgba(28,26,24,0.36);
+  --t-body:#d07a2c; --t-free:#b9b1a0; --t-rest:rgba(28,26,24,0.12);
+}
+:root{
+  --serif:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{background:var(--bg);}
+body{min-height:100vh;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(80% 36% at 20% 0%,var(--glow) 0%,transparent 100%) no-repeat,var(--bg);}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px;}
+
+/* ── Day navigation ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);}
+.nav-in{display:flex;max-width:580px;margin:0 auto;padding:0 12px;}
+.tab{flex:1;position:relative;padding:16px 0 14px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--ink3);transition:color .2s;}
+.tab:hover{color:var(--ink2);}
+.tab[aria-selected="true"]{color:var(--ink);}
+.tab[aria-selected="true"]::after{content:'';position:absolute;left:50%;bottom:-1px;width:18px;height:1px;margin-left:-9px;background:var(--accent);}
+.tab .dot{position:absolute;top:8px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--accent);}
+
+/* ── Page ── */
+.page{max-width:580px;margin:0 auto;padding-bottom:56px;}
+.day{display:none;}
+.day.active{display:block;}
+
+/* ── Day heading ── */
+.head{padding:96px 28px 0;}
+.head h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,16vw,76px);line-height:.95;letter-spacing:-.02em;font-variation-settings:'opsz' 96;}
+.session{margin-top:16px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink2);}
+.watch{margin-top:6px;font-size:13px;letter-spacing:.02em;color:var(--accent);}
+.flag{margin-top:22px;padding-left:14px;border-left:1px solid var(--flag);max-width:36ch;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.5;color:var(--flag);}
+
+/* ── The day as a measured bar (04:30 – 21:00) ── */
+.measure{margin:38px 28px 0;}
+.bar{position:relative;height:10px;}
+.seg{position:absolute;top:0;bottom:0;background:var(--c);transition:transform .15s;transform-origin:center bottom;cursor:pointer;border-right:1px solid var(--bg);}
+.seg:hover,.seg:focus-visible{transform:scaleY(1.7);outline:none;}
+.ticks{position:relative;height:22px;margin-top:6px;}
+.ticks i{position:absolute;top:0;width:1px;height:4px;background:var(--ink3);}
+.ticks i.major{height:7px;background:var(--ink2);}
+.ticks span{position:absolute;top:9px;transform:translateX(-50%);font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--ink3);}
+.now{position:absolute;top:-7px;width:2px;height:24px;margin-left:-1px;background:var(--ink);display:none;pointer-events:none;}
+.cap{margin-top:8px;min-height:18px;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums;}
+.cap b{font-weight:500;color:var(--ink);margin-right:8px;}
+
+/* ── Sections ── */
+.sec{padding:46px 28px 0;scroll-margin-top:60px;}
+.sec.compact{padding-top:34px;}
+.sec.compact .row{padding-top:16px;padding-bottom:0;}
+.row.solo .note{margin-top:0;}
+.sec.last{padding-bottom:4px;}
+.sec-h{position:relative;display:flex;align-items:flex-end;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.sec-h::after{content:'';position:absolute;left:0;bottom:-1px;width:36px;height:2px;background:var(--c);}
+.sec-h h2{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1;letter-spacing:-.01em;}
+.sec-h h2 em{display:block;margin-top:5px;font-size:15px;font-weight:400;color:var(--ink2);}
+.sec-t{margin-left:auto;text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink3);white-space:nowrap;}
+.sec-t b{font-weight:500;color:var(--ink2);margin-left:8px;}
+
+.row{display:grid;grid-template-columns:58px 1fr;column-gap:20px;padding:16px 0 15px;border-top:1px solid var(--hair);}
+.row:first-child{border-top:0;padding-top:20px;}
+.t{display:block;font-size:14px;font-weight:500;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--ink3);letter-spacing:.02em;}
+.d{display:block;margin-top:3px;font-size:11.5px;color:var(--ink3);opacity:.85;}
+.title{font-size:15.5px;font-weight:500;line-height:1.35;color:var(--ink2);}
+.note{margin-top:5px;max-width:46ch;font-size:13.5px;line-height:1.62;color:var(--ink3);color:color-mix(in srgb,var(--ink) 62%,transparent);}
+.row.key .t{color:var(--accent);}
+.row.key .title{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.3;color:var(--ink);}
+
+/* ── Week ── */
+.week{margin:64px 28px 0;padding-top:20px;border-top:1px solid var(--line);}
+.week h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px;color:var(--ink2);}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);margin-top:12px;}
+.wk button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 0;}
+.wk button:hover .dn{color:var(--accent);}
+.wk .rn{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--accent);}
+html[data-mode="day"] .wk .rn{color:var(--d);}
+.wk .dn{font-size:12.5px;font-weight:500;color:var(--ink);}
+.wk .sb{font-size:10px;color:var(--ink3);}
+.wk .is-today .dn::after{content:'';display:inline-block;width:3px;height:3px;margin-left:5px;border-radius:50%;background:var(--accent);vertical-align:middle;}
+
+.pal{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);}
+.pal-top{display:flex;align-items:center;gap:12px;}
+.pal-top h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px;color:var(--ink2);}
+.pal-name{margin-left:auto;font-size:13px;font-weight:500;color:var(--ink);}
+.pal-sw{display:flex;gap:3px;}
+.pal-sw i{width:10px;height:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35);}
+.pal-slider{position:relative;margin-top:10px;}
+.pal-slider input{-webkit-appearance:none;appearance:none;display:block;position:relative;z-index:1;width:100%;height:32px;background:transparent;cursor:pointer;}
+.pal-slider input::-webkit-slider-runnable-track{height:1px;background:var(--line);}
+.pal-slider input::-moz-range-track{height:1px;background:var(--line);}
+.pal-slider input::-webkit-slider-thumb{-webkit-appearance:none;width:5px;height:22px;margin-top:-11px;background:var(--accent);border:0;border-radius:0;}
+.pal-slider input::-moz-range-thumb{width:5px;height:22px;background:var(--accent);border:0;border-radius:0;}
+.pal-slider input:focus-visible{outline:1.5px solid var(--accent);outline-offset:4px;}
+.pal-ticks{position:absolute;left:2px;right:2px;top:50%;height:0;pointer-events:none;}
+.pal-ticks i{position:absolute;top:-4px;width:1px;height:9px;background:var(--ink3);}
+.pal-labels{display:flex;justify-content:space-between;margin-top:2px;font-size:10px;color:var(--ink3);}
+footer{margin-top:28px;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink3);}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Day"><div class="nav-in" id="dayStrip" role="tablist"></div></nav>
+<main class="page" id="content"></main>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA MODEL — every day is data, not hand-written markup.
+// section types: sleep · morning · work · admin · cd · cardio · free · night
+// ═══════════════════════════════════════════════════════════════
+
+const LIFT = (name,detail)=>({t:name,d:detail});
+
+const MORNING_LIFT = (workoutTitle,workoutNote)=>[
+  {time:'04:30',dur:'30 min',title:'Prayer & Scripture',note:'Scripture before screens. Quiet and intentional.',key:true},
+  {time:'05:00',dur:'15 min',title:'Bed · Teeth · Dress',note:'Bed made, teeth brushed, workout clothes on — prepped the night before.'},
+  {time:'05:15',dur:'75 min',title:workoutTitle,note:workoutNote,key:true},
+  {time:'06:30',dur:'45 min',title:'Shower & Grooming',note:'Cool down first, then clean up. Not rushed.'},
+  {time:'07:15',dur:'15 min',title:'Breakfast',note:'High-protein. Calm. Prepped components the night before.'},
+];
+
+const DEEPWORK_FULL = [
+  {time:'07:30',dur:'90 min',title:'Block 1 — Live Trade + CRT',note:'Trade the London/NY open. Log every trade: entry, SL, TP, reasoning.',key:true},
+  {time:'09:00',dur:'15 min',title:'Break',note:'Away from charts. Walk, water, breathe.'},
+  {time:'09:15',dur:'90 min',title:'Block 2 — Chart Review & Journaling',note:'Review Block 1. Where did CRT play out or fail? Document the pattern.',key:true},
+  {time:'10:45',dur:'15 min',title:'Break',note:'Snack + movement. No charts, no news.'},
+  {time:'11:00',dur:'90 min',title:'Block 3 — Education & Backtesting',note:'ICT concepts, CRT deep dives, replays, or backtesting — whichever the week needs. Min. 5 setups if backtesting.',key:true},
+  {time:'12:30',dur:'30 min',title:'Lunch + Walk',note:'Full break, away from screens. Outdoor, sunlight.'},
+];
+
+const DEEPWORK_REVIEW = [
+  {time:'07:30',dur:'90 min',title:'Weekly Review',note:'The full week — every trade, journal entry, CRT setup. Pattern recognition only. No new trades.',key:true},
+  {time:'09:00',dur:'15 min',title:'Break',note:'Step away. Walk, water, breathe.'},
+  {time:'09:15',dur:'90 min',title:'Study / Backtesting Block',note:'ICT concepts, CRT deep dives, chart replays, or backtesting. Min. 5 setups if backtesting.',key:true},
+  {time:'10:45',dur:'15 min',title:'Break',note:'Snack + movement. No charts, no news.'},
+  {time:'11:00',dur:'90 min',title:'Strategy Review & Planning',note:'What edge is developing? What is next week\u2019s focus? Write it down.',key:true},
+  {time:'12:30',dur:'30 min',title:'Lunch + Walk',note:'Full break, away from screens. Outdoor, sunlight.'},
+];
+
+const ADMIN = [
+  {time:'13:00',dur:'90 min',title:'Admin Time',note:'Tasks, errands, next-day prep. Quick and functional — not where the day\u2019s meaning lives.'},
+];
+
+const CD = (note)=>[
+  {time:'14:30',dur:'60 min',title:'Character Development',note:note,key:true},
+];
+
+const CD_NOTE_STD = 'Anchor: 15\u201320 min in Scripture, character, priesthood \u2014 non-negotiable, actively worked, not skimmed. Open pool for what remains: articulation, vocabulary, Japanese phrases or scripture, speech practice, memorisation, writing. Pick what the day calls for \u2014 no fixed rotation.';
+const CD_NOTE_SUN = 'Same anchor + open pool as every day, but held lightly \u2014 an extension of the day\u2019s rest, not a task to grind through.';
+
+const BOXING = [
+  {time:'15:30',dur:'30 min',title:'Boxing',note:'5 min warm-up (rope, footwork) \u2192 20 min shadow boxing & bag work, offense-led with guard up and a slip woven into the combos \u2192 5 min cooldown & stretch.',key:true},
+];
+
+const FREE = (time,dur)=>[{time,dur,title:'Free',note:'Partner, dinner, rest. Unstructured but intentional \u2014 not drifting.'}];
+
+const NIGHT = (journalNote)=>[
+  {time:'17:30',dur:'45 min',title:'Journaling',note:journalNote,key:true},
+  {time:'18:15',dur:'30 min',title:'Prayer & Scripture',note:'Close the day as you opened it.',key:true},
+  {time:'18:45',dur:'45 min',title:'Wind-Down',note:'Dim lights, no screens, no stimulation.'},
+  {time:'19:30',dur:'60 min',title:'Reading / Quiet Reflection',note:'Screens stay off. Let the mind settle on its own terms.'},
+  {time:'20:30',dur:'30 min',title:'Final Settle',note:'Room dark and cool. Ready before you lie down.'},
+];
+
+const LIGHTS_OUT=(note)=>[{time:'21:00',dur:'',title:'Lights Out',note:note,key:true}];
+
+const JOURNAL_WEEKDAY='45 min. Trading review, daily reflection, next-day thoughts.';
+const JOURNAL_WEEKEND='45 min. Weekly reflection, gratitude, the bigger picture.';
+const SLEEP_ROWS=[
+  {time:'21:00',dur:'',title:'Lights Out',note:'Phone away, room dark and cool.'},
+  {time:'04:30',dur:'',title:'Wake',note:'No snooze. Feet on floor. Water first.'},
+];
+
+function sections(day){
+  const s=[{name:'Sleep',span:'21:00\u201304:30 \u00b7 7h30',rows:SLEEP_ROWS}];
+  s.push({name:'Morning Ritual',span:'04:30\u201307:30 \u00b7 3h',rows:day.morning});
+  if(day.protected){
+    s.push({name:'Fully Protected Free Time',span:'07:30\u201314:30 \u00b7 7h',rows:day.protectedRows});
+  } else {
+    s.push({name:day.workLabel,span:'07:30\u201313:00 \u00b7 5h30',rows:day.work});
+    s.push({name:'Admin Time',span:'13:00\u201314:30 \u00b7 1h30',rows:ADMIN});
+  }
+  s.push({name:'Character Development',span:'14:30\u201315:30 \u00b7 1h',rows:CD(day.cdNote||CD_NOTE_STD)});
+  if(day.boxing){
+    s.push({name:'Evening Cardio',span:'15:30\u201316:00 \u00b7 30min',rows:BOXING});
+    s.push({name:'Free',span:'16:00\u201317:30 \u00b7 1h30',rows:FREE('16:00','1h30')});
+  } else {
+    s.push({name:'Free',span:'15:30\u201317:30 \u00b7 2h',rows:FREE('15:30','2h')});
+  }
+  s.push({name:'Night Routine',span:'17:30\u201321:00 \u00b7 3h30',rows:[...NIGHT(day.journalNote||JOURNAL_WEEKDAY),...LIGHTS_OUT(day.lightsNote)]});
+  return s;
+}
+
+const LIGHTS_STD='7h30 of sleep. Everything tomorrow depends on what happens right now.';
+const LIGHTS_SUN='7h30 of sleep. The week begins again tomorrow.';
+
+const DAYS=[
+{id:'mon',label:'MON',sub:'Upper A',accent:'#5b8fc7',name:'MONDAY',eyebrow:'Watch I \u00b7 Discipline',
+  session:'Upper A \u00b7 Strength',flag:null,
+  morning:MORNING_LIFT('Workout \u2014 Upper A \u00b7 Strength','75 min. Chest, back, shoulders, arms. Warm-up 10\u201312 min built in.'),
+  workLabel:'Deep Work \u2014 Trading & Learning',work:DEEPWORK_FULL,boxing:true,
+  journalNote:JOURNAL_WEEKDAY,lightsNote:LIGHTS_STD},
+{id:'tue',label:'TUE',sub:'Lower A',accent:'#c46a52',name:'TUESDAY',eyebrow:'Watch II \u00b7 Discipline',
+  session:'Lower A \u00b7 Strength',flag:'Boxing lands after a leg day \u2014 expect it to feel heavier',
+  morning:MORNING_LIFT('Workout \u2014 Lower A \u00b7 Strength','75 min. Quads, hamstrings, glutes, calves. Warm-up 10\u201312 min built in.'),
+  workLabel:'Deep Work \u2014 Trading & Learning',work:DEEPWORK_FULL,boxing:true,
+  journalNote:JOURNAL_WEEKDAY,lightsNote:LIGHTS_STD},
+{id:'wed',label:'WED',sub:'Mobility',accent:'#5ba876',name:'WEDNESDAY',eyebrow:'Watch III \u00b7 Movement',
+  session:'Mobility & Boxing Skill',flag:null,
+  morning:MORNING_LIFT('Mobility & Boxing Skill Work','75 min. Mobility flow plus technical boxing drill work \u2014 this is the day\u2019s only fight training.'),
+  workLabel:'Deep Work \u2014 Trading & Learning',work:DEEPWORK_FULL,boxing:false,
+  journalNote:JOURNAL_WEEKDAY,lightsNote:LIGHTS_STD},
+{id:'thu',label:'THU',sub:'Upper B',accent:'#a06bc4',name:'THURSDAY',eyebrow:'Watch IV \u00b7 Discipline',
+  session:'Upper B \u00b7 Strength',flag:null,
+  morning:MORNING_LIFT('Workout \u2014 Upper B \u00b7 Strength','75 min. Chest, back, shoulders, arms \u2014 alternate emphasis from Monday.'),
+  workLabel:'Deep Work \u2014 Trading & Learning',work:DEEPWORK_FULL,boxing:true,
+  journalNote:JOURNAL_WEEKDAY,lightsNote:LIGHTS_STD},
+{id:'fri',label:'FRI',sub:'Lower B',accent:'#c68a3e',name:'FRIDAY',eyebrow:'Watch V \u00b7 Discipline',
+  session:'Lower B \u00b7 Strength',flag:'Boxing lands after a leg day \u2014 expect it to feel heavier',
+  morning:MORNING_LIFT('Workout \u2014 Lower B \u00b7 Strength','75 min. Quads, hamstrings, glutes, calves \u2014 alternate emphasis from Tuesday.'),
+  workLabel:'Deep Work \u2014 Trading & Learning',work:DEEPWORK_FULL,boxing:true,
+  journalNote:JOURNAL_WEEKDAY,lightsNote:LIGHTS_STD},
+{id:'sat',label:'SAT',sub:'Cardio',accent:'#3a9d8f',name:'SATURDAY',eyebrow:'Watch VI \u00b7 Recovery',
+  session:'Cardio \u2014 Active Recovery',flag:null,
+  morning:MORNING_LIFT('Cardio \u2014 Active Recovery','75 min. Straight cardio \u2014 basketball, light plyometrics, or a run. Elevated heart rate, low joint stress. This is the week\u2019s only cardio-conditioning session besides weekday boxing.'),
+  workLabel:'Deep Work \u2014 Weekly Review',work:DEEPWORK_REVIEW,boxing:false,
+  journalNote:JOURNAL_WEEKEND,lightsNote:LIGHTS_STD},
+{id:'sun',label:'SUN',sub:'Rest',accent:'#b9924e',name:'SUNDAY',eyebrow:'Watch VII \u00b7 Sabbath',
+  session:'Full Rest \u00b7 Faith \u00b7 Protected',flag:'No work, no exercise, no admin \u2014 the whole day is guarded',
+  morning:[
+    {time:'04:30',dur:'60 min',title:'Prayer & Bible \u2014 Extended',note:'Slower, deeper. Lectio divina, extended reading, silence. The week\u2019s most important session.',key:true},
+    {time:'05:30',dur:'15 min',title:'Bed \u00b7 Teeth \u00b7 Dress',note:'Light, comfortable clothes.'},
+    {time:'05:45',dur:'45 min',title:'Unhurried Quiet Time',note:'Reading, stillness \u2014 no exercise, no session. The body rests today.'},
+    {time:'06:30',dur:'30 min',title:'Shower & Grooming',note:'Clean up. Intentional, unhurried.'},
+    {time:'07:00',dur:'30 min',title:'Breakfast',note:'Slow. No screens. Sit and eat.'},
+  ],
+  protected:true,
+  protectedRows:[
+    {time:'07:30',dur:'',title:'Fully Protected \u2014 Begin',note:'No study, no charts, no trading, no admin. Family, rest, outdoors, partner, food, prayer \u2014 whatever the day calls for. Recovery for the mind. Guard it.',key:true},
+    {time:'12:30',dur:'',title:'Lunch',note:'Unhurried.'},
+    {time:'14:30',dur:'',title:'Protected Time \u2014 End',note:'Begin transition toward Character Development.'},
+  ],
+  boxing:false,cdNote:CD_NOTE_SUN,
+  journalNote:JOURNAL_WEEKEND,lightsNote:LIGHTS_SUN},
+];
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════════
+
+const ROMAN=['I','II','III','IV','V','VI','VII'];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1).toLowerCase();
+const mainName=s=>s.split(' — ')[0];
+const subName=s=>s.split(' — ')[1]||'';
+const sentence=s=>s.charAt(0)+s.slice(1).toLowerCase();
+const toneOf=n=>/Sleep|Night/.test(n)?'rest':/Morning|Character/.test(n)?'faith':/Deep Work/.test(n)?'work':/Admin/.test(n)?'admin':/Cardio/.test(n)?'body':'free';
+const sessionText=s=>{const p=s.split(' · ');return [p[0],...p.slice(1).map(x=>x.toLowerCase())].join(', ');};
+
+function parseSpan(span){
+  const m=span.match(/^(\d\d):(\d\d)–(\d\d):(\d\d) · (.+)$/);
+  const a=+m[1]*60+ +m[2];let b=+m[3]*60+ +m[4];if(b<=a)b+=1440;
+  return {a,b,range:`${m[1]}:${m[2]}–${m[3]}:${m[4]}`,len:m[5]};
+}
+
+/* The waking day, 04:30 to 21:00, drawn as one measured bar */
+const D0=270,D1=1260,DSPAN=D1-D0;
+const pct=m=>((m-D0)/DSPAN*100).toFixed(3)+'%';
+
+function barHTML(day,secs){
+  let segs='';
+  secs.forEach((s,i)=>{
+    if(s.name==='Sleep')return;
+    const p=parseSpan(s.span);
+    segs+=`<a class="seg" style="left:${pct(p.a)};width:${((p.b-p.a)/DSPAN*100).toFixed(3)}%;--c:var(--t-${toneOf(s.name)})" tabindex="0" role="link" aria-label="${mainName(s.name)}, ${p.range}" data-target="sec-${day.id}-${i}" data-name="${sentence(mainName(s.name))}" data-range="${p.range}"></a>`;
+  });
+  let ticks='';
+  for(let h=5;h<=21;h++){
+    const m=h*60, major=h%3===0;
+    ticks+=`<i class="${major?'major':''}" style="left:${pct(m)}"></i>`;
+    if(major)ticks+=`<span style="left:${pct(m)}">${String(h).padStart(2,'0')}</span>`;
+  }
+  return `<div class="measure"><div class="bar">${segs}<div class="now" data-now="${day.id}"></div></div><div class="ticks">${ticks}</div><div class="cap" data-default="Waking hours, 04:30–21:00">Waking hours, 04:30–21:00</div></div>`;
+}
+
+function rowHTML(r){
+  return `<div class="row${r.key?' key':''}${r.solo?' solo':''}">
+    <div class="when"><span class="t">${r.time}</span>${r.dur?`<span class="d">${r.dur}</span>`:''}</div>
+    <div class="what">${r.solo?'':`<div class="title">${r.title}</div>`}${r.note?`<div class="note">${r.note}</div>`:''}</div>
+  </div>`;
+}
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+function sectionHTML(sec,day,i,n){
+  const p=parseSpan(sec.span), sub=subName(sec.name);
+  const compact=sec.rows.length===1;
+  sec={...sec,rows:sec.rows.map(r=>({...r,solo:compact&&norm(r.title)===norm(mainName(sec.name))}))};
+  return `<section class="sec${compact?' compact':''}${i===n-1?' last':''}" id="sec-${day.id}-${i}" style="--c:var(--t-${toneOf(sec.name)})">
+    <div class="sec-h"><h2>${sentence(mainName(sec.name))}${sub?`<em>${sub}</em>`:''}</h2>
+      <span class="sec-t">${p.range}<b>${p.len}</b></span></div>
+    <div class="rows">${sec.rows.map(rowHTML).join('')}</div>
+  </section>`;
+}
+// Start the day at waking. Sleep closes it, without repeating the 21:00 Lights Out already in the night routine.
+function ordered(day){
+  const all=sections(day);
+  const sleep=all[0];
+  return [...all.slice(1),{...sleep,rows:sleep.rows.filter(r=>r.title!=='Lights Out')}];
+}
+function dayHTML(day,idx){
+  const secs=ordered(day);
+  const [watch,theme]=day.eyebrow.split(' · ');
+  return `<div class="day" id="day-${day.id}" role="tabpanel">
+    <header class="head">
+      <h1>${cap(day.name)}</h1>
+      <p class="session">${sessionText(day.session)}</p>
+      <p class="watch">${watch}, ${theme.toLowerCase()}</p>
+      ${day.flag?`<p class="flag">${day.flag}</p>`:''}
+    </header>
+    ${barHTML(day,secs)}
+    ${secs.map((s,i)=>sectionHTML(s,day,i,secs.length)).join('')}
+  </div>`;
+}
+
+const dayKeys=['sun','mon','tue','wed','thu','fri','sat'];
+const todayId=dayKeys[new Date().getDay()];
+const PAL={
+  bordeaux:{n:'Bordeaux',sw:['#170810','#f4d08a','#e8627f','#f7ece0']},
+  jade:{n:'Jade',sw:['#04130b','#3fe09a','#2fae80','#e4f6ea']},
+  shadow:{n:'Shadow Monarch',sw:['#08060f','#b184ff','#7f88cc','#ede8fb']},
+  system:{n:'The System',sw:['#050c17','#33b8ff','#5b92d8','#e6f1fb']},
+  rose:{n:'Rose',sw:['#14050e','#ff5fa2','#d36bc4','#fbe9f1']},
+  solar:{n:'Solar',sw:['#110a02','#ffaa2b','#ee7c32','#fcf1df']},
+  steel:{n:'Steel',sw:['#0f1011','#c9d0d7','#7a858f','#eceeef']},
+  ivory:{n:'Ivory',sw:['#f5f0e5','#9a1530','#d07a2c','#1c1a18']},
+};
+// Each day carries its own palette
+const DAY_THEME={mon:'system',tue:'bordeaux',wed:'jade',thu:'shadow',fri:'rose',sat:'solar',sun:'ivory'};
+const THEMES=[{k:'day',n:'By day'},...['bordeaux','jade','shadow','system','rose','solar','steel','ivory'].map(k=>({k,n:PAL[k].n}))];
+let sel=0, current=todayId;
+function applyTheme(){
+  const t=THEMES[sel], key=t.k==='day'?DAY_THEME[current]:t.k, p=PAL[key];
+  const root=document.documentElement;
+  root.setAttribute('data-theme',key);
+  root.setAttribute('data-mode',t.k==='day'?'day':'fixed');
+  const inp=document.getElementById('palRange');if(inp)inp.value=sel;
+  const nm=document.getElementById('palName');if(nm)nm.textContent=t.k==='day'?`By day \u2014 ${p.n}`:t.n;
+  const sw=document.getElementById('palSw');if(sw)sw.innerHTML=p.sw.map(c=>`<i style="--c:${c}"></i>`).join('');
+}
+function setTheme(i){
+  sel=Math.max(0,Math.min(THEMES.length-1,+i||0));
+  try{localStorage.setItem('watch-theme-v2',THEMES[sel].k);}catch(e){}
+  applyTheme();
+}
+
+function render(){
+  document.getElementById('dayStrip').innerHTML=DAYS.map(d=>
+    `<button class="tab" role="tab" data-day="${d.id}" aria-selected="false" onclick="showDay('${d.id}')">${d.id===todayId?'<i class="dot" title="Today"></i>':''}${cap(d.label)}</button>`).join('');
+
+  document.getElementById('content').innerHTML=DAYS.map(dayHTML).join('')+`
+    <section class="week">
+      <h2>The week</h2>
+      <div class="wk">${DAYS.map((d,i)=>`<button class="${d.id===todayId?'is-today':''}" style="--d:${PAL[DAY_THEME[d.id]].sw[1]}" onclick="showDay('${d.id}')"><span class="rn">${ROMAN[i]}</span><span class="dn">${cap(d.label)}</span><span class="sb">${d.sub}</span></button>`).join('')}</div>
+      <div class="pal">
+        <div class="pal-top"><h2>Palette</h2><span class="pal-sw" id="palSw"></span><span class="pal-name" id="palName"></span></div>
+        <div class="pal-slider"><input id="palRange" type="range" min="0" max="${THEMES.length-1}" step="1" value="0" aria-label="Colour palette" oninput="setTheme(this.value)"><div class="pal-ticks">${THEMES.map((_,i)=>`<i style="left:${(i/(THEMES.length-1)*100).toFixed(2)}%"></i>`).join('')}</div></div>
+        <div class="pal-labels"><span>By day</span><span>Light</span></div>
+      </div>
+      <footer>The Good Fight — weekly watch bill</footer>
+    </section>`;
+  try{const s=localStorage.getItem('watch-theme-v2');const i=THEMES.findIndex(t=>t.k===s);if(i>0)sel=i;}catch(e){}
+  applyTheme();
+
+  document.querySelectorAll('.measure').forEach(m=>{
+    const cap=m.querySelector('.cap');
+    const rest=()=>{cap.textContent=cap.dataset.default;};
+    m.querySelectorAll('.seg').forEach(a=>{
+      const show=()=>{cap.innerHTML=`<b>${a.dataset.name}</b>${a.dataset.range}`;};
+      a.addEventListener('pointerenter',show);a.addEventListener('focus',show);
+      a.addEventListener('pointerleave',rest);a.addEventListener('blur',rest);
+      const go=()=>document.getElementById(a.dataset.target).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      a.addEventListener('click',go);
+      a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+    });
+  });
+}
+
+function placeNow(){
+  const el=document.querySelector(`.now[data-now="${todayId}"]`);if(!el)return;
+  const n=new Date(),m=n.getHours()*60+n.getMinutes();
+  if(m<D0||m>D1){el.style.display='none';return;}
+  el.style.left=pct(m);el.style.display='block';
+}
+
+function showDay(id){
+  current=id;applyTheme();
+  document.querySelectorAll('.day').forEach(v=>v.classList.toggle('active',v.id==='day-'+id));
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.day===id)));
+  window.scrollTo({top:0,behavior:'auto'});
+}
+
+render();
+placeNow();
+setInterval(placeNow,60000);
+showDay(todayId);
+</script>
+</body>
+</html>
